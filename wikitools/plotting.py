@@ -35,7 +35,7 @@ def set_up_theme():
     COLOURS = module.COLORS
 
     plt.rcParams["axes.prop_cycle"] = plt.cycler("color", OSU_CMAP.colors)
-    plt.style.use('meta/osu-matplotlib-theme/osu-wiki.mplstyle')
+    plt.style.use('meta/osu-matplotlib-theme/osu-news.mplstyle')
 
 
 def plot_originals_over_time(language="en", translation_keys=None):
@@ -49,7 +49,7 @@ def plot_originals_over_time(language="en", translation_keys=None):
             plt.rcParams["axes.unicode_minus"] = False
 
 # data
-    data = online_data.get_spreadsheet_range("1o--KQKvNF9JtmZmTGuzN6KyBpFwoQDr98TWRHhrzh-E", "statistics!AK:AT")
+    data = online_data.get_spreadsheet_range("1AlAxI6pLzVepbBksRWqRV8A7MMXUoxIPg4q4XC2m6xs", "statistics!AK:AT")
     data_dates = [datetime.date.fromisoformat(row['Date']) for row in data]
     data_tournament_community = [int(row['Community tournaments']) for row in data]
 #data_gts = [int(row['Global Taiko Showdown']) for row in data]
@@ -76,7 +76,7 @@ def plot_originals_over_time(language="en", translation_keys=None):
 #data_tournament_community = [row['Community tournaments'] for row in data]
 
     label_keys = {
-        "title": "Bespoke music over time",
+        "title": "bespoke osu! music in 2026",
         "xlabel": "Year",
         "ylabel": "Count",
         "tournament_community": "Official tournaments",
@@ -148,14 +148,28 @@ def plot_originals_over_time(language="en", translation_keys=None):
 #plt.rcParams["axes.prop_cycle"] = plt.cycler("color", reversed(colours))
 
     plt.title(label_keys["title"])
-    plt.xlabel(label_keys["xlabel"])
     plt.ylabel(label_keys["ylabel"])
     plt.legend(loc='upper left')
     legend = ax.get_legend()
     for legend, colour in zip(legend.legend_handles, colours):
        legend.set_color(colour)
 #ax.yaxis.set_major_formatter(mtick.PercentFormatter(100))
-    ax.set_xlim(datetime.date.fromisoformat("2008-03-01"))
+    ax.set_xlim(datetime.date.fromisoformat("2026-01-01"))
+    ax.set_xticklabels([
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ])
+    ax.tick_params(axis="x", labelrotation=30)
 #ax.set_ylim([0, 135])
 #ax.set_yticks(list(range(0, 176, 25)))
 
