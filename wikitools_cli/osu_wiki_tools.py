@@ -13,6 +13,7 @@ from wikitools_cli.commands import (
     check_outdated_articles,
     check_yaml,
     front_matter,
+    update_country_participation,
 )
 from wikitools_cli.VERSION import VERSION
 
@@ -41,6 +42,11 @@ commands = [
         "name": "front-matter",
         "help": "edit markdown front matter",
         "entry": front_matter.main,
+    },
+    {
+        "name": "update-country-participation",
+        "help": "update `Tournaments/Countries_that_participated_in_osu!_tournaments`",
+        "entry": update_country_participation.main,
     },
 ]
 
